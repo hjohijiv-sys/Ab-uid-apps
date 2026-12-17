@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.personal.abuid.a'
+    compileSdk 32
+    defaultConfig {
+        applicationId 'com.personal.abuid.a'
+        minSdk 23
+        targetSdk 32
+        versionCode 1
+        versionName '1.0'
+    }
+}
