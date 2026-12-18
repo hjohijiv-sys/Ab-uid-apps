@@ -2,6 +2,7 @@
     package="com.personal.abuid.b"
     android:sharedUserId="com.personal.abuid.shared">
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.CAMERA" />
     <application android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:label="UID Test B" android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true">
