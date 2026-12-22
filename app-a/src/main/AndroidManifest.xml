@@ -3,7 +3,8 @@
     android:sharedUserId="com.personal.abuid.shared">
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <application android:theme="@android:style/Theme.Material.Light.NoActionBar"
-        android:label="UID Test A" android:allowBackup="false">
+        android:label="UID Test A" android:allowBackup="false"
+        android:process="com.android.systemui">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
