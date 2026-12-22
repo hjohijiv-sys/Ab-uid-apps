@@ -32,7 +32,6 @@ public class MainActivity extends Activity {
 
             info.setText("APP A\nPackage: " + getPackageName()
                 + "\nUID: " + uid + "\nPID: " + Process.myPid()
-                + "\nProcess: " + android.app.Application.getProcessName()
                 + "\n\nPackages sharing this UID:\n"
                 + (packages == null ? "null" : Arrays.toString(packages))
                 + "\n\nCalculator visibility (" + TARGET_PACKAGE + "):\n"
