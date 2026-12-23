@@ -62,15 +62,15 @@ public class MainActivity extends Activity {
         layout.addView(stop);
 
         Button enableApp = new Button(this);
-        enableApp.setText("Test: enable own app");
+        enableApp.setText("Test: enable Test A");
         enableApp.setOnClickListener(v -> runTest("enable-own-app", () ->
-            getPackageManager().setApplicationEnabledSetting(getPackageName(),
+            getPackageManager().setApplicationEnabledSetting("com.personal.abuid.a",
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                 PackageManager.DONT_KILL_APP)));
         layout.addView(enableApp);
 
         Button disableApp = new Button(this);
-        disableApp.setText("Test: disable own app");
+        disableApp.setText("Test: disable Test A");
         disableApp.setOnClickListener(v -> runTest("disable-own-app", () ->
             getPackageManager().setApplicationEnabledSetting(getPackageName(),
                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER,
@@ -78,19 +78,19 @@ public class MainActivity extends Activity {
         layout.addView(disableApp);
 
         Button enableComponent = new Button(this);
-        enableComponent.setText("Test: enable own MainActivity");
+        enableComponent.setText("Test: enable Test A MainActivity");
         enableComponent.setOnClickListener(v -> runTest("enable-own-component", () ->
             getPackageManager().setComponentEnabledSetting(
-                new ComponentName(this, MainActivity.class),
+                new ComponentName("com.personal.abuid.a", "com.personal.abuid.a.MainActivity"),
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                 PackageManager.DONT_KILL_APP)));
         layout.addView(enableComponent);
 
         Button disableComponent = new Button(this);
-        disableComponent.setText("Test: disable own MainActivity");
+        disableComponent.setText("Test: disable Test A MainActivity");
         disableComponent.setOnClickListener(v -> runTest("disable-own-component", () ->
             getPackageManager().setComponentEnabledSetting(
-                new ComponentName(this, MainActivity.class),
+                new ComponentName("com.personal.abuid.a", "com.personal.abuid.a.MainActivity"),
                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                 PackageManager.DONT_KILL_APP)));
         layout.addView(disableComponent);
