@@ -1,29 +1,47 @@
 package com.personal.abuid.b;
 
 import android.app.Activity;
+import android.app.ActivityManager;
+import android.content.ComponentName;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Process;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 import java.util.Arrays;
 
 public class MainActivity extends Activity {
+    private static final String TAG = "AbUidProbeB";
     private TextView info;
     private final android.os.Handler handler = new android.os.Handler();
     private final Runnable refresh = new Runnable() {
         @Override public void run() {
             int uid = Process.myUid();
             String[] packages = getPackageManager().getPackagesForUid(uid);
-            info.setText("APP B\nPackage: " + getPackageName()
-                + "\nUID: " + uid + "\nPID: " + Process.myPid()
-                + "\nPackages sharing this UID:\n"
+            info.setText("APP B\\nPackage: " + getPackageName()
+                + "\\nUID: " + uid + "\\nPID: " + Process.myPid()
+                + "\\nPackages sharing this UID:\\n"
                 + (packages == null ? "null" : Arrays.toString(packages))
-                + "\n\nHeartbeat service: check notification / logcat.");
+                + "\\n\\nHeartbeat service: check notification / logcat.");
             handler.postDelayed(this, 2000);
         }
     };
+
+    private void runTest(String name, Runnable action) {
+        try {
+            action.run();
+            Log.i(TAG, "SELF_TEST " + name + " RESULT=CALL_RETURNED");
+            Toast.makeText(this, name + ": call returned", Toast.LENGTH_SHORT).show();
+        } catch (Throwable e) {
+            Log.e(TAG, "SELF_TEST " + name + " RESULT=FAILED", e);
+            Toast.makeText(this, name + ": " + e.getClass().getSimpleName(),
+                Toast.LENGTH_LONG).show();
+        }
+    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -33,6 +51,7 @@ public class MainActivity extends Activity {
         info = new TextView(this);
         info.setTextSize(17);
         layout.addView(info);
+
         Button start = new Button(this);
         start.setText("Start heartbeat");
         start.setOnClickListener(v -> startService(new Intent(this, HeartbeatService.class)));
@@ -41,6 +60,50 @@ public class MainActivity extends Activity {
         stop.setText("Stop heartbeat");
         stop.setOnClickListener(v -> stopService(new Intent(this, HeartbeatService.class)));
         layout.addView(stop);
+
+        Button enableApp = new Button(this);
+        enableApp.setText("Test: enable own app");
+        enableApp.setOnClickListener(v -> runTest("enable-own-app", () ->
+            getPackageManager().setApplicationEnabledSetting(getPackageName(),
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                PackageManager.DONT_KILL_APP)));
+        layout.addView(enableApp);
+
+        Button disableApp = new Button(this);
+        disableApp.setText("Test: disable own app");
+        disableApp.setOnClickListener(v -> runTest("disable-own-app", () ->
+            getPackageManager().setApplicationEnabledSetting(getPackageName(),
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER,
+                PackageManager.DONT_KILL_APP)));
+        layout.addView(disableApp);
+
+        Button enableComponent = new Button(this);
+        enableComponent.setText("Test: enable own MainActivity");
+        enableComponent.setOnClickListener(v -> runTest("enable-own-component", () ->
+            getPackageManager().setComponentEnabledSetting(
+                new ComponentName(this, MainActivity.class),
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                PackageManager.DONT_KILL_APP)));
+        layout.addView(enableComponent);
+
+        Button disableComponent = new Button(this);
+        disableComponent.setText("Test: disable own MainActivity");
+        disableComponent.setOnClickListener(v -> runTest("disable-own-component", () ->
+            getPackageManager().setComponentEnabledSetting(
+                new ComponentName(this, MainActivity.class),
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP)));
+        layout.addView(disableComponent);
+
+        Button clearData = new Button(this);
+        clearData.setText("Test: clear own app data (last)");
+        clearData.setOnClickListener(v -> runTest("clear-own-data", () -> {
+            ActivityManager am = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            boolean accepted = am.clearApplicationUserData();
+            Log.i(TAG, "SELF_TEST clear-own-data accepted=" + accepted);
+        }));
+        layout.addView(clearData);
+
         setContentView(layout);
         handler.post(refresh);
     }
