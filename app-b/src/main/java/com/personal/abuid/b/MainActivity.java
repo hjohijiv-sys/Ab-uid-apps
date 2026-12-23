@@ -63,7 +63,7 @@ public class MainActivity extends Activity {
 
         Button enableApp = new Button(this);
         enableApp.setText("Test: enable Test A");
-        enableApp.setOnClickListener(v -> runTest("enable-own-app", () ->
+        enableApp.setOnClickListener(v -> runTest("enable-target-app", () ->
             getPackageManager().setApplicationEnabledSetting("com.personal.abuid.a",
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                 PackageManager.DONT_KILL_APP)));
@@ -71,8 +71,8 @@ public class MainActivity extends Activity {
 
         Button disableApp = new Button(this);
         disableApp.setText("Test: disable Test A");
-        disableApp.setOnClickListener(v -> runTest("disable-own-app", () ->
-            getPackageManager().setApplicationEnabledSetting(getPackageName(),
+        disableApp.setOnClickListener(v -> runTest("disable-target-app", () ->
+            getPackageManager().setApplicationEnabledSetting("com.personal.abuid.a",
                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER,
                 PackageManager.DONT_KILL_APP)));
         layout.addView(disableApp);
